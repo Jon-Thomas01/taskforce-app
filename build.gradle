@@ -1,0 +1,80 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+ext {
+
+    //Library
+    appVersionCode = 1
+    appVersionName = "1.0.0"
+    libraryDate = " built on " + getDate()
+    libraryCode = 1
+    libraryVersion = "1.0.0"
+
+    //Support and Build tools version
+
+    compileSdkVersion = 25
+    minSdk = 16
+    targetSdkVersion = 22
+    androidBuildToolsVersion = '25.0.3'
+    androidSupportSdkVersion = '25.3.1'
+    playServicesVersion = '11.0.4'
+
+    //Support Libraries dependencies
+    supportDependencies = [
+            design       : "com.android.support:design:${androidSupportSdkVersion}",
+            recyclerview : "com.android.support:recyclerview-v7:${androidSupportSdkVersion}",
+            cardview     : "com.android.support:cardview-v7:${androidSupportSdkVersion}",
+            appcompat    : "com.android.support:appcompat-v7:${androidSupportSdkVersion}",
+//            customtabs   : "com.android.support:customtabs:${supportLib}",
+//            support      : "com.android.support:support-v13:${androidSupportSdkVersion}",
+//            support      : "com.android.support:percent:${supportLib}",
+            annotations  : "com.android.support:support-annotations:${androidSupportSdkVersion}"
+    ]
+    playServices=[
+            GooglePlus : "com.google.android.gms:play-services-plus:${playServicesVersion}",
+            GoogleAccountLogin: "com.google.android.gms:play-services-auth:${playServicesVersion}",
+            location: "com.google.android.gms:play-services-location:${playServicesVersion}",
+            map: "com.google.android.gms:play-services-maps:${playServicesVersion}",
+            places: "com.google.android.gms:play-services-places:${playServicesVersion}",
+            gcm: "com.google.android.gms:play-services-gcm:${playServicesVersion}",
+            firebase: "com.google.firebase:firebase-core:${playServicesVersion}",
+    ]
+
+}
+
+def getDate() {
+    def date = new Date()
+    return date.format('MM-dd-yyyy')
+}
+buildscript {
+    repositories {
+        jcenter()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:2.3.3'
+        classpath 'com.google.gms:google-services:3.1.0'
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+allprojects {
+    repositories {
+        mavenCentral()
+        jcenter()
+        maven { url 'https://maven.google.com' }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+subprojects {
+    project.configurations.all {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'com.android.support'
+                    && !details.requested.name.contains('multidex') ) {
+                details.useVersion "$androidSupportSdkVersion"
+            }
+        }
+    }
+}
